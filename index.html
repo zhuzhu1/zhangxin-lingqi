@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>掌心灵气 · 测灵石</title>
+    <link rel="stylesheet" href="./styles.css?v=16" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/addons/",
+          "@mediapipe/tasks-vision": "./vendor/mediapipe/vision_bundle.mjs"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <div class="start-screen" id="start-screen">
+      <p class="eyebrow">手势修仙</p>
+      <h1>掌心灵气</h1>
+      <p class="lead">张开手掌，灵气散作周天星雾；握拳，直接开启测灵石，注气后得出趣味灵根。</p>
+      <ul class="gesture-list">
+        <li><span>张掌</span>散作星雾</li>
+        <li><span>握拳</span>直接测灵根</li>
+        <li><span>左右移动</span>旋转灵气</li>
+      </ul>
+      <button class="primary" id="start-btn" type="button">开启摄像头</button>
+      <button class="ghost" id="demo-btn" type="button">无摄像头演示</button>
+      <p class="privacy">摄像头只在本机识别手势，预览里的真人脸会换成 Q 版头像，画面不会上传。测灵结果仅供娱乐。</p>
+      <p class="error hidden" id="start-error" role="alert"></p>
+    </div>
+
+    <header class="hud hidden" id="hud">
+      <div>
+        <p class="eyebrow">Qi in the Palm</p>
+        <h2>掌心灵气</h2>
+      </div>
+      <div class="hud-side">
+        <p class="chip" id="mode-chip">MIST</p>
+        <p class="hint" id="hint">把手放到镜头前</p>
+      </div>
+    </header>
+
+    <aside class="camera-panel hidden" id="camera-panel">
+      <video id="webcam" playsinline muted autoplay></video>
+      <canvas id="overlay"></canvas>
+      <p id="track-state">等待手部</p>
+    </aside>
+
+    <div class="fallback hidden" id="fallback">
+      <button type="button" data-mode="mist">张掌 · 星雾</button>
+      <button type="button" data-action="fist-test">握拳 · 测灵</button>
+      <button type="button" data-rotate="left">向左旋转</button>
+      <button type="button" data-rotate="right">向右旋转</button>
+    </div>
+
+    <section class="test-panel hidden" id="test-panel">
+      <p class="eyebrow">测灵石</p>
+      <p id="qi-text">握拳注气，测一测灵根</p>
+      <div class="meter" aria-hidden="true"><span id="qi-bar"></span></div>
+      <p class="meter-label" id="qi-label">灵气 0%</p>
+    </section>
+
+    <article class="result-card hidden" id="result-card">
+      <p class="eyebrow">测灵结果 · 仅供娱乐</p>
+      <h3 id="result-grade">天灵根</h3>
+      <p class="result-roots" id="result-roots">火</p>
+      <p id="result-comment"></p>
+      <p class="result-meta" id="result-meta"></p>
+      <div class="result-actions">
+        <button class="primary" id="retest-btn" type="button">再测一次</button>
+        <button class="ghost" id="leave-test-btn" type="button">返回修炼</button>
+      </div>
+    </article>
+
+    <script type="module" src="./app.js?v=17"></script>
+  </body>
+</html>
